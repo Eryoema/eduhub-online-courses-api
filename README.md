@@ -5,8 +5,9 @@
 
 | | |
 |---|---|
-| 🌐 Жарияланған сервис | `https://<сіздің-сервис>.onrender.com` *(Deployment-тен кейін толтырыңыз)* |
-| 📘 Swagger UI | `https://<сіздің-сервис>.onrender.com/api-docs` |
+| 🌐 Жарияланған сервис | <https://eduhub-api-p34n.onrender.com> |
+| 💻 GitHub | <https://github.com/Eryoema/eduhub-online-courses-api> |
+| 📘 Swagger UI | <https://eduhub-api-p34n.onrender.com/api-docs> |
 | 🧪 Postman Collection | [docs/postman_collection.json](docs/postman_collection.json) |
 | 📄 Есеп | [Есеп_СӨЖ2.pdf](Есеп_СӨЖ2.pdf) |
 
