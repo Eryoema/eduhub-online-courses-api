@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<p><a href="/">← Басты бет</a></p>
+
+<section class="hero">
+  <div>
+    <h1><%= student.full_name %></h1>
+    <div class="meta">
+      <% if (student.profile.city) { %><span><%= student.profile.city %></span><% } %>
+    </div>
+    <% if (student.profile.bio) { %><p><%= student.profile.bio %></p><% } %>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Курстарым және оқу прогресі</h2>
+  <% if (!courses.length) { %><p class="empty">Студент әлі ешбір курсқа тіркелмеген.</p><% } %>
+  <% courses.forEach(c => { %>
+    <div class="student-row">
+      <a href="/courses/<%= c.course_id %>"><%= c.title %></a>
+      <span class="status <%= c.status %>"><%= statusNames[c.status] %></span>
+      <div class="bar"><i style="width: <%= c.progress_percent %>%"></i></div>
+      <small><%= c.completed_lessons %>/<%= c.total_lessons %> · <%= c.progress_percent %>%</small>
+    </div>
+  <% }) %>
+</section>
+
+<p class="muted">API: <a href="/api/students/<%= student.id %>" target="_blank">GET /api/students/<%= student.id %></a></p>
+
+<%- include('partials/footer') %>

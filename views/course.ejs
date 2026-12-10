@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+<p><a href="/">← Каталогқа оралу</a></p>
+
+<section class="hero">
+  <div>
+    <span class="tag"><%= course.category %></span>
+    <% if (!course.is_published) { %><span class="tag draft">жарияланбаған</span><% } %>
+    <h1><%= course.title %></h1>
+    <p><%= course.description %></p>
+    <div class="meta">
+      <span>Деңгей: <%= levelNames[course.level] %></span>
+      <span>Тіл: <%= course.language %></span>
+      <span>Ұзақтығы: <%= course.duration_hours %> сағ</span>
+      <span>Бағасы: <%= course.price > 0 ? course.price.toLocaleString('ru-RU') + ' ₸' : 'Тегін' %></span>
+    </div>
+  </div>
+  <aside class="teacher">
+    <small class="muted">Оқытушы</small>
+    <b><%= teacher.full_name %></b>
+    <span><%= teacher.specialization %> · <%= teacher.experience_years %> жыл</span>
+    <p class="muted"><%= teacher.bio %></p>
+  </aside>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Сабақтар (<%= lessons.length %>)</h2>
+    <% if (!lessons.length) { %><p class="empty">Әзірге сабақ жоқ.</p><% } %>
+    <ol class="lessons">
+      <% lessons.forEach(l => { %>
+        <li>
+          <b><%= l.position %>. <%= l.title %></b>
+          <span class="muted"><%= l.duration_min %> мин</span>
+        </li>
+      <% }) %>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Тіркелген студенттер (<%= students.length %>)</h2>
+    <% if (!students.length) { %><p class="empty">Әзірге ешкім тіркелмеген.</p><% } %>
+    <% students.forEach(s => { const pct = lessons.length ? Math.round(s.done / lessons.length * 100) : 0; %>
+      <div class="student-row">
+        <a href="/students/<%= s.id %>"><%= s.full_name %></a>
+        <span class="status <%= s.status %>"><%= statusNames[s.status] %></span>
+        <div class="bar"><i style="width: <%= pct %>%"></i></div>
+        <small><%= pct %>%</small>
+      </div>
+    <% }) %>
+  </section>
+</div>
+
+<p class="muted">
+  Осы курс API арқылы:
+  <a href="/api/courses/<%= course.id %>" target="_blank">JSON</a> ·
+  <a href="/api/courses/<%= course.id %>?format=xml" target="_blank">XML</a>
+</p>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<h1>REST API құжаттамасы</h1>
+<p class="muted">
+  Барлық жауаптар әдепкі бойынша JSON. GET сұраныстары XML-ді де қолдайды:
+  <code>?format=xml</code> немесе <code>Accept: application/xml</code> тақырыбы.
+</p>
+
+<table class="api">
+  <thead><tr><th>Әдіс</th><th>Endpoint</th><th>Мақсаты</th><th>Request</th><th>Response</th><th>Status</th></tr></thead>
+  <tbody>
+    <% endpoints.forEach(([m, url, goal, reqT, resT, st]) => { %>
+      <tr>
+        <td><span class="method <%= m.toLowerCase() %>"><%= m %></span></td>
+        <td><code><%= url %></code></td>
+        <td><%= goal %></td><td><%= reqT %></td><td><%= resT %></td><td><%= st %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<h2>Қате жауабының форматы</h2>
+<pre class="result">{
+  "error": {
+    "status": 400,
+    "message": "Валидация қатесі",
+    "details": [ { "field": "title", "message": "title өрісі міндетті" } ]
+  }
+}</pre>
+
+<%- include('partials/footer') %>

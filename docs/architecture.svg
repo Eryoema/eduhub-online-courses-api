@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#495057"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+  <text x="500" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2433">EduHub — қауіпсіз және интеграцияланған REST API архитектурасы (СӨЖ №2)</text>
+
+  <!-- Client -->
+  <rect x="20" y="70" width="190" height="250" rx="12" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+  <text x="115" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="#1971c2">CLIENT</text>
+  <rect x="36" y="110" width="158" height="52" rx="8" fill="#fff" stroke="#74c0fc"/>
+  <text x="115" y="132" text-anchor="middle" font-size="13" font-weight="600">Браузер (EJS беттер)</text>
+  <text x="115" y="150" text-anchor="middle" font-size="11" fill="#555">токен → localStorage</text>
+  <rect x="36" y="172" width="158" height="52" rx="8" fill="#fff" stroke="#74c0fc"/>
+  <text x="115" y="194" text-anchor="middle" font-size="13" font-weight="600">Postman / Newman</text>
+  <text x="115" y="212" text-anchor="middle" font-size="11" fill="#555">39 сұраныс, 48 тексеру</text>
+  <rect x="36" y="234" width="158" height="52" rx="8" fill="#fff" stroke="#74c0fc"/>
+  <text x="115" y="256" text-anchor="middle" font-size="13" font-weight="600">Swagger UI</text>
+  <text x="115" y="274" text-anchor="middle" font-size="11" fill="#555">/api-docs · Authorize</text>
+
+  <line x1="212" y1="150" x2="288" y2="150" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+  <text x="250" y="138" text-anchor="middle" font-size="11">Request</text>
+  <text x="250" y="168" text-anchor="middle" font-size="9.5" fill="#777">Authorization:</text>
+  <text x="250" y="180" text-anchor="middle" font-size="9.5" fill="#777">Bearer &lt;JWT&gt;</text>
+  <line x1="288" y1="240" x2="212" y2="240" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+  <text x="250" y="228" text-anchor="middle" font-size="11">Response</text>
+  <text x="250" y="258" text-anchor="middle" font-size="9.5" fill="#777">JSON/XML/HTML</text>
+  <text x="250" y="270" text-anchor="middle" font-size="9.5" fill="#777">200…504</text>
+
+  <!-- Server -->
+  <rect x="290" y="56" width="690" height="460" rx="14" fill="#f8f9fa" stroke="#343a40" stroke-width="2"/>
+  <text x="635" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#343a40">EXPRESS 5 SERVER (Node.js) · Render/Railway · Environment Variables</text>
+
+  <rect x="308" y="94" width="654" height="44" rx="8" fill="#fff9db" stroke="#f08c00"/>
+  <text x="635" y="113" text-anchor="middle" font-size="13" font-weight="600" fill="#e67700">Middleware</text>
+  <text x="635" y="130" text-anchor="middle" font-size="11" fill="#555">security headers · express.json · static · logger · rate limit (/auth, 429) · respond (JSON ↔ XML)</text>
+
+  <!-- Security row -->
+  <rect x="308" y="150" width="320" height="96" rx="8" fill="#fff0f6" stroke="#c2255c"/>
+  <text x="468" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#c2255c">Аутентификация  /auth</text>
+  <text x="322" y="192" font-size="11">POST /auth/register · POST /auth/login · GET /auth/me</text>
+  <text x="322" y="210" font-size="11">bcrypt (құпиясөз хэші) · JWT (HS256, exp = 2h)</text>
+  <text x="322" y="228" font-size="11">authenticate: токен жоқ / жарамсыз / мерзімі өткен → 401</text>
+
+  <rect x="642" y="150" width="320" height="96" rx="8" fill="#f3f0ff" stroke="#7048e8"/>
+  <text x="802" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#7048e8">Авторизация (RBAC)</text>
+  <text x="656" y="192" font-size="11">authorize('admin') → барлық ресурстарды басқару</text>
+  <text x="656" y="210" font-size="11">user → тек өз студент жазбасы мен тіркелулері</text>
+  <text x="656" y="228" font-size="11">рұқсат жоқ → 403 · PATCH /api/users/:id/role</text>
+
+  <!-- API row -->
+  <rect x="308" y="258" width="320" height="128" rx="8" fill="#ebfbee" stroke="#2b8a3e"/>
+  <text x="468" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#2b8a3e">REST API  /api/*</text>
+  <text x="322" y="300" font-size="11">courses · lessons · teachers  (🌐 оқу, 👑 жазу)</text>
+  <text x="322" y="318" font-size="11">students · enrollments · progress  (🔑 иесі / 👑)</text>
+  <text x="322" y="336" font-size="11">users  (👑 рөлдер)</text>
+  <text x="322" y="354" font-size="11">integrations/rates · courses/:id/price  (🌐)</text>
+  <text x="322" y="374" font-size="11" fill="#2b8a3e" font-weight="600">Validation · Error Handling (400–504)</text>
+
+  <rect x="642" y="258" width="320" height="128" rx="8" fill="#e3fafc" stroke="#0c8599"/>
+  <text x="802" y="279" text-anchor="middle" font-size="13" font-weight="700" fill="#0c8599">Құжаттама және беттер</text>
+  <text x="656" y="300" font-size="11">/api-docs — Swagger UI (OpenAPI 3.0.3)</text>
+  <text x="656" y="318" font-size="11">/api-docs.json — спецификация, bearerAuth</text>
+  <text x="656" y="336" font-size="11">EJS: /, /courses/:id, /students/:id, /login</text>
+  <text x="656" y="354" font-size="11">/health — Deployment тексеруі</text>
+
+  <!-- Currency service -->
+  <rect x="642" y="398" width="320" height="100" rx="8" fill="#fff4e6" stroke="#e8590c"/>
+  <text x="802" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#e8590c">services/currency.js</text>
+  <text x="656" y="440" font-size="11">fetch + AbortSignal.timeout(5 с) · кэш 1 сағ</text>
+  <text x="656" y="458" font-size="11">timeout → 504 · байланыс жоқ → 503</text>
+  <text x="656" y="476" font-size="11">қате / JSON емес жауап → 502</text>
+
+  <rect x="308" y="398" width="320" height="100" rx="8" fill="#fff" stroke="#adb5bd"/>
+  <text x="468" y="419" text-anchor="middle" font-size="13" font-weight="700" fill="#495057">Конфигурация (process.env)</text>
+  <text x="322" y="440" font-size="11">JWT_SECRET · JWT_EXPIRES_IN · ADMIN_EMAIL</text>
+  <text x="322" y="458" font-size="11">ADMIN_PASSWORD · RATES_API_URL · PORT</text>
+  <text x="322" y="476" font-size="11">.env (жергілікті) / Render Environment</text>
+
+  <!-- DB -->
+  <line x1="468" y1="518" x2="468" y2="580" stroke="#495057" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="478" y="552" font-size="11">SQL (prepared statements)</text>
+  <path d="M318,592 v52 a150,14 0 0 0 300,0 v-52" fill="#e3fafc" stroke="#0c8599" stroke-width="2"/>
+  <ellipse cx="468" cy="592" rx="150" ry="14" fill="#e3fafc" stroke="#0c8599" stroke-width="2"/>
+  <text x="468" y="626" text-anchor="middle" font-size="14" font-weight="700" fill="#0c8599">DATABASE — SQLite</text>
+  <text x="468" y="644" text-anchor="middle" font-size="11" fill="#555">8 кесте (+ users: email, password_hash, role)</text>
+
+  <!-- External API -->
+  <line x1="802" y1="500" x2="802" y2="578" stroke="#495057" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="812" y="545" font-size="11">HTTPS GET</text>
+  <rect x="672" y="580" width="260" height="76" rx="12" fill="#fff" stroke="#e8590c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="802" y="606" text-anchor="middle" font-size="14" font-weight="700" fill="#e8590c">EXTERNAL API</text>
+  <text x="802" y="624" text-anchor="middle" font-size="11">ExchangeRate-API</text>
+  <text x="802" y="642" text-anchor="middle" font-size="11" fill="#555">open.er-api.com/v6/latest/KZT</text>
+</svg>

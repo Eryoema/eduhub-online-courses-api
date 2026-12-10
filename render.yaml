@@ -1,0 +1,22 @@
+# Render Blueprint: Render → New → Blueprint → осы репозиторийді таңдаңыз
+services:
+  - type: web
+    name: eduhub-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET          # Render кездейсоқ құпия кілт жасайды
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: ADMIN_EMAIL
+        value: admin@eduhub.kz
+      - key: ADMIN_PASSWORD      # Render кездейсоқ құпиясөз жасайды; мәнін Dashboard → Environment бөлімінен көруге болады
+        generateValue: true

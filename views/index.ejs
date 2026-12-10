@@ -1,0 +1,123 @@
+<%- include('partials/header') %>
+
+<section class="stats">
+  <div><b><%= stats.courses %></b>курс</div>
+  <div><b><%= stats.teachers %></b>оқытушы</div>
+  <div><b><%= stats.students %></b>студент</div>
+  <div><b><%= stats.enrollments %></b>тіркелу</div>
+</section>
+
+<h1>Курстар каталогы</h1>
+
+<form class="filters" method="GET" action="/">
+  <input type="search" name="q" placeholder="Курсты іздеу..." value="<%= filters.q %>">
+  <select name="category">
+    <option value="">Барлық санат</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c %>" <%= filters.category === c ? 'selected' : '' %>><%= c %></option>
+    <% }) %>
+  </select>
+  <select name="level">
+    <option value="">Кез келген деңгей</option>
+    <% Object.entries(levelNames).forEach(([k, v]) => { %>
+      <option value="<%= k %>" <%= filters.level === k ? 'selected' : '' %>><%= v %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Іздеу</button>
+  <% if (filters.q || filters.category || filters.level) { %><a href="/" class="muted">тазалау</a><% } %>
+</form>
+
+<% if (courses.length === 0) { %>
+  <p class="empty">Сұраныс бойынша курс табылмады.</p>
+<% } %>
+
+<div class="grid">
+  <% courses.forEach(c => { %>
+    <a class="card" href="/courses/<%= c.id %>">
+      <div class="card-top">
+        <span class="tag"><%= c.category %></span>
+        <% if (!c.is_published) { %><span class="tag draft">жоба</span><% } %>
+      </div>
+      <h3><%= c.title %></h3>
+      <p class="muted"><%= c.description %></p>
+      <div class="meta">
+        <span><%= levelNames[c.level] %></span>
+        <span><%= c.lessons_count %> сабақ</span>
+        <span><%= c.students_count %> студент</span>
+      </div>
+      <div class="card-bottom">
+        <span><%= c.teacher_name %></span>
+        <b><%= c.price > 0 ? c.price.toLocaleString('ru-RU') + ' ₸' : 'Тегін' %></b>
+      </div>
+    </a>
+  <% }) %>
+</div>
+
+<section class="panel">
+  <h2>Жаңа курс қосу <small class="muted">(POST /api/courses · тек admin)</small></h2>
+  <form id="course-form" class="form-grid">
+    <label>Атауы <input name="title"></label>
+    <label>Санат <input name="category" placeholder="Programming"></label>
+    <label class="wide">Сипаттама <textarea name="description" rows="2"></textarea></label>
+    <label>Деңгей
+      <select name="level">
+        <% Object.entries(levelNames).forEach(([k, v]) => { %><option value="<%= k %>"><%= v %></option><% }) %>
+      </select>
+    </label>
+    <label>Тіл
+      <select name="language"><option>kk</option><option>ru</option><option>en</option></select>
+    </label>
+    <label>Бағасы (₸) <input name="price" type="number" value="0"></label>
+    <label>Ұзақтығы (сағ) <input name="duration_hours" type="number"></label>
+    <label>Оқытушы
+      <select name="teacher_id">
+        <% teachers.forEach(t => { %><option value="<%= t.id %>"><%= t.full_name %></option><% }) %>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="is_published" checked> Жариялау</label>
+    <button type="submit" class="wide">Курсты қосу</button>
+  </form>
+  <pre id="course-result" class="result" hidden></pre>
+</section>
+
+<section class="panel">
+  <h2>Студенттер</h2>
+  <ul class="list">
+    <% students.forEach(s => { %>
+      <li><a href="/students/<%= s.id %>"><%= s.full_name %></a> <span class="muted"><%= s.email %></span></li>
+    <% }) %>
+  </ul>
+</section>
+
+<script>
+  // Форма деректерін JSON етіп REST API-ге жіберу
+  document.getElementById('course-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const num = (v) => (v === '' ? undefined : Number(v));
+    const body = {
+      title: f.get('title'),
+      description: f.get('description'),
+      category: f.get('category'),
+      level: f.get('level'),
+      language: f.get('language'),
+      price: num(f.get('price')),
+      duration_hours: num(f.get('duration_hours')),
+      teacher_id: num(f.get('teacher_id')),
+      is_published: f.get('is_published') === 'on',
+    };
+    const res = await fetch('/api/courses', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    const out = document.getElementById('course-result');
+    out.hidden = false;
+    out.className = 'result ' + (res.ok ? 'ok' : 'err');
+    out.textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+    if (res.ok) setTimeout(() => (location.href = '/courses/' + data.id), 1200);
+  });
+</script>
+
+<%- include('partials/footer') %>

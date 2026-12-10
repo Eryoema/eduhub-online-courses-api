@@ -1,0 +1,30 @@
+{
+  "name": "online-course-platform",
+  "version": "1.0.0",
+  "description": "СӨЖ №1–2 — Онлайн курс платформасы: REST API, JWT, RBAC, Swagger, сыртқы API (Express, EJS, SQLite)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "postman": "node scripts/build-postman.js",
+    "test:postman": "newman run docs/postman_collection.json --env-var baseUrl=http://localhost:3000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3"
+  }
+}

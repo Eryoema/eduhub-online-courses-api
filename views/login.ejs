@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<div class="two-col auth">
+  <section class="panel">
+    <h2>Жүйеге кіру <small class="muted">POST /auth/login</small></h2>
+    <form id="login-form" class="stack">
+      <label>Email <input name="email" type="email" required></label>
+      <label>Құпиясөз <input name="password" type="password" required></label>
+      <button type="submit">Кіру</button>
+    </form>
+    <p class="muted">Демо: <code>aliya@mail.kz</code> / <code>User123!</code> (user)</p>
+  </section>
+
+  <section class="panel">
+    <h2>Тіркелу <small class="muted">POST /auth/register</small></h2>
+    <form id="register-form" class="stack">
+      <label>Аты-жөні <input name="full_name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Құпиясөз (8+ таңба, әріп және цифр) <input name="password" type="password" required></label>
+      <label>Қала <input name="city"></label>
+      <button type="submit">Тіркелу</button>
+    </form>
+  </section>
+</div>
+<pre id="auth-result" class="result" hidden></pre>
+
+<script>
+  async function submit(form, url) {
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.city) delete data.city;
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const body = await res.json();
+    const out = document.getElementById('auth-result');
+    out.hidden = false;
+    out.className = 'result ' + (res.ok ? 'ok' : 'err');
+    out.textContent = 'HTTP ' + res.status + '\n' + JSON.stringify(body, null, 2);
+    if (res.ok) {
+      localStorage.setItem('token', body.token);
+      setTimeout(() => (location.href = body.user.student_id ? '/students/' + body.user.student_id : '/'), 1000);
+    }
+  }
+  document.getElementById('login-form').onsubmit = (e) => { e.preventDefault(); submit(e.target, '/auth/login'); };
+  document.getElementById('register-form').onsubmit = (e) => { e.preventDefault(); submit(e.target, '/auth/register'); };
+</script>
+
+<%- include('partials/footer') %>

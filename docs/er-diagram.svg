@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 840" width="960" height="840" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="840" fill="#fff"/>
+<text x="480" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2433">ER-диаграмма — Онлайн курс платформасы (СӨЖ №2)</text>
+<rect x="30" y="60" width="240" height="184" rx="6" fill="#fff" stroke="#1971c2" stroke-width="2"/>
+<rect x="30" y="60" width="240" height="30" rx="6" fill="#1971c2"/>
+<rect x="30" y="84" width="240" height="6" fill="#1971c2"/>
+<text x="150" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">teachers</text>
+<text x="40" y="105" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="154.8" y="105" font-size="11" fill="#868e96">INTEGER</text>
+<text x="262" y="105" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="32" y="112" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="127" font-size="12" fill="#212529">full_name</text>
+<text x="154.8" y="127" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="127" font-size="10" text-anchor="end" fill="#e8590c">NN</text>
+<text x="40" y="149" font-size="12" fill="#212529">email</text>
+<text x="154.8" y="149" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="149" font-size="10" text-anchor="end" fill="#e8590c">UQ</text>
+<rect x="32" y="156" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="171" font-size="12" fill="#212529">specialization</text>
+<text x="154.8" y="171" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="171" font-size="10" text-anchor="end" fill="#e8590c">NN</text>
+<text x="40" y="193" font-size="12" fill="#212529">experience_years</text>
+<text x="154.8" y="193" font-size="11" fill="#868e96">INTEGER</text>
+<text x="262" y="193" font-size="10" text-anchor="end" fill="#e8590c">CHK</text>
+<rect x="32" y="200" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="215" font-size="12" fill="#212529">bio</text>
+<text x="154.8" y="215" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="215" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<text x="40" y="237" font-size="12" fill="#212529">created_at</text>
+<text x="154.8" y="237" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="237" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="340" y="60" width="260" height="294" rx="6" fill="#fff" stroke="#2b8a3e" stroke-width="2"/>
+<rect x="340" y="60" width="260" height="30" rx="6" fill="#2b8a3e"/>
+<rect x="340" y="84" width="260" height="6" fill="#2b8a3e"/>
+<text x="470" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">courses</text>
+<text x="350" y="105" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="475.20000000000005" y="105" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="105" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="342" y="112" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="127" font-size="12" fill="#212529">title</text>
+<text x="475.20000000000005" y="127" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="127" font-size="10" text-anchor="end" fill="#e8590c">UQ,NN</text>
+<text x="350" y="149" font-size="12" fill="#212529">description</text>
+<text x="475.20000000000005" y="149" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="149" font-size="10" text-anchor="end" fill="#e8590c">NN</text>
+<rect x="342" y="156" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="171" font-size="12" fill="#212529">category</text>
+<text x="475.20000000000005" y="171" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="171" font-size="10" text-anchor="end" fill="#e8590c">NN</text>
+<text x="350" y="193" font-size="12" fill="#212529">level</text>
+<text x="475.20000000000005" y="193" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="193" font-size="10" text-anchor="end" fill="#e8590c">CHK</text>
+<rect x="342" y="200" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="215" font-size="12" fill="#212529">language</text>
+<text x="475.20000000000005" y="215" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="215" font-size="10" text-anchor="end" fill="#e8590c">CHK</text>
+<text x="350" y="237" font-size="12" fill="#212529">price</text>
+<text x="475.20000000000005" y="237" font-size="11" fill="#868e96">REAL</text>
+<text x="592" y="237" font-size="10" text-anchor="end" fill="#e8590c">CHK≥0</text>
+<rect x="342" y="244" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="259" font-size="12" fill="#212529">duration_hours</text>
+<text x="475.20000000000005" y="259" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="259" font-size="10" text-anchor="end" fill="#e8590c">CHK>0</text>
+<text x="350" y="281" font-size="12" fill="#212529">is_published</text>
+<text x="475.20000000000005" y="281" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="281" font-size="10" text-anchor="end" fill="#e8590c">0/1</text>
+<rect x="342" y="288" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="303" font-size="12" fill="#1971c2">teacher_id</text>
+<text x="475.20000000000005" y="303" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="303" font-size="10" text-anchor="end" fill="#e8590c">FK</text>
+<text x="350" y="325" font-size="12" fill="#212529">created_at</text>
+<text x="475.20000000000005" y="325" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="325" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="342" y="332" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="347" font-size="12" fill="#212529">updated_at</text>
+<text x="475.20000000000005" y="347" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="347" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="680" y="60" width="250" height="184" rx="6" fill="#fff" stroke="#7048e8" stroke-width="2"/>
+<rect x="680" y="60" width="250" height="30" rx="6" fill="#7048e8"/>
+<rect x="680" y="84" width="250" height="6" fill="#7048e8"/>
+<text x="805" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">lessons</text>
+<text x="690" y="105" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="810" y="105" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="105" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="682" y="112" width="246" height="22" fill="#f8f9fa"/>
+<text x="690" y="127" font-size="12" fill="#1971c2">course_id</text>
+<text x="810" y="127" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="127" font-size="10" text-anchor="end" fill="#e8590c">FK</text>
+<text x="690" y="149" font-size="12" fill="#212529">title</text>
+<text x="810" y="149" font-size="11" fill="#868e96">TEXT</text>
+<text x="922" y="149" font-size="10" text-anchor="end" fill="#e8590c">NN</text>
+<rect x="682" y="156" width="246" height="22" fill="#f8f9fa"/>
+<text x="690" y="171" font-size="12" fill="#212529">content</text>
+<text x="810" y="171" font-size="11" fill="#868e96">TEXT</text>
+<text x="922" y="171" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<text x="690" y="193" font-size="12" fill="#212529">video_url</text>
+<text x="810" y="193" font-size="11" fill="#868e96">TEXT</text>
+<text x="922" y="193" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="682" y="200" width="246" height="22" fill="#f8f9fa"/>
+<text x="690" y="215" font-size="12" fill="#212529">position</text>
+<text x="810" y="215" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="215" font-size="10" text-anchor="end" fill="#e8590c">UQ*</text>
+<text x="690" y="237" font-size="12" fill="#212529">duration_min</text>
+<text x="810" y="237" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="237" font-size="10" text-anchor="end" fill="#e8590c">CHK</text>
+<rect x="30" y="420" width="240" height="162" rx="6" fill="#fff" stroke="#e8590c" stroke-width="2"/>
+<rect x="30" y="420" width="240" height="30" rx="6" fill="#e8590c"/>
+<rect x="30" y="444" width="240" height="6" fill="#e8590c"/>
+<text x="150" y="440" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">students</text>
+<text x="40" y="465" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="154.8" y="465" font-size="11" fill="#868e96">INTEGER</text>
+<text x="262" y="465" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="32" y="472" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="487" font-size="12" fill="#212529">full_name</text>
+<text x="154.8" y="487" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="487" font-size="10" text-anchor="end" fill="#e8590c">NN</text>
+<text x="40" y="509" font-size="12" fill="#212529">email</text>
+<text x="154.8" y="509" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="509" font-size="10" text-anchor="end" fill="#e8590c">UQ</text>
+<rect x="32" y="516" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="531" font-size="12" fill="#212529">phone</text>
+<text x="154.8" y="531" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="531" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<text x="40" y="553" font-size="12" fill="#212529">birth_date</text>
+<text x="154.8" y="553" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="553" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="32" y="560" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="575" font-size="12" fill="#212529">created_at</text>
+<text x="154.8" y="575" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="575" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="30" y="640" width="240" height="118" rx="6" fill="#fff" stroke="#c2255c" stroke-width="2"/>
+<rect x="30" y="640" width="240" height="30" rx="6" fill="#c2255c"/>
+<rect x="30" y="664" width="240" height="6" fill="#c2255c"/>
+<text x="150" y="660" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">student_profiles</text>
+<text x="40" y="685" font-size="12" font-weight="700" fill="#1971c2">student_id</text>
+<text x="154.8" y="685" font-size="11" fill="#868e96">INTEGER</text>
+<text x="262" y="685" font-size="10" text-anchor="end" fill="#e8590c">PK,FK</text>
+<rect x="32" y="692" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="707" font-size="12" fill="#212529">city</text>
+<text x="154.8" y="707" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="707" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<text x="40" y="729" font-size="12" fill="#212529">bio</text>
+<text x="154.8" y="729" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="729" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="32" y="736" width="236" height="22" fill="#f8f9fa"/>
+<text x="40" y="751" font-size="12" fill="#212529">avatar_url</text>
+<text x="154.8" y="751" font-size="11" fill="#868e96">TEXT</text>
+<text x="262" y="751" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="340" y="440" width="260" height="140" rx="6" fill="#fff" stroke="#0c8599" stroke-width="2"/>
+<rect x="340" y="440" width="260" height="30" rx="6" fill="#0c8599"/>
+<rect x="340" y="464" width="260" height="6" fill="#0c8599"/>
+<text x="470" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">enrollments</text>
+<text x="350" y="485" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="475.20000000000005" y="485" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="485" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="342" y="492" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="507" font-size="12" fill="#1971c2">student_id</text>
+<text x="475.20000000000005" y="507" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="507" font-size="10" text-anchor="end" fill="#e8590c">FK,UQ*</text>
+<text x="350" y="529" font-size="12" fill="#1971c2">course_id</text>
+<text x="475.20000000000005" y="529" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="529" font-size="10" text-anchor="end" fill="#e8590c">FK,UQ*</text>
+<rect x="342" y="536" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="551" font-size="12" fill="#212529">status</text>
+<text x="475.20000000000005" y="551" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="551" font-size="10" text-anchor="end" fill="#e8590c">CHK</text>
+<text x="350" y="573" font-size="12" fill="#212529">enrolled_at</text>
+<text x="475.20000000000005" y="573" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="573" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="340" y="650" width="260" height="162" rx="6" fill="#fff" stroke="#343a40" stroke-width="2"/>
+<rect x="340" y="650" width="260" height="30" rx="6" fill="#343a40"/>
+<rect x="340" y="674" width="260" height="6" fill="#343a40"/>
+<text x="470" y="670" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">users</text>
+<text x="350" y="695" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="475.20000000000005" y="695" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="695" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="342" y="702" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="717" font-size="12" fill="#212529">email</text>
+<text x="475.20000000000005" y="717" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="717" font-size="10" text-anchor="end" fill="#e8590c">UQ,NN</text>
+<text x="350" y="739" font-size="12" fill="#212529">password_hash</text>
+<text x="475.20000000000005" y="739" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="739" font-size="10" text-anchor="end" fill="#e8590c">bcrypt</text>
+<rect x="342" y="746" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="761" font-size="12" fill="#212529">role</text>
+<text x="475.20000000000005" y="761" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="761" font-size="10" text-anchor="end" fill="#e8590c">CHK</text>
+<text x="350" y="783" font-size="12" fill="#1971c2">student_id</text>
+<text x="475.20000000000005" y="783" font-size="11" fill="#868e96">INTEGER</text>
+<text x="592" y="783" font-size="10" text-anchor="end" fill="#e8590c">FK,UQ</text>
+<rect x="342" y="790" width="256" height="22" fill="#f8f9fa"/>
+<text x="350" y="805" font-size="12" fill="#212529">created_at</text>
+<text x="475.20000000000005" y="805" font-size="11" fill="#868e96">TEXT</text>
+<text x="592" y="805" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<rect x="680" y="440" width="250" height="140" rx="6" fill="#fff" stroke="#5c940d" stroke-width="2"/>
+<rect x="680" y="440" width="250" height="30" rx="6" fill="#5c940d"/>
+<rect x="680" y="464" width="250" height="6" fill="#5c940d"/>
+<text x="805" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">progress</text>
+<text x="690" y="485" font-size="12" font-weight="700" fill="#212529">id</text>
+<text x="810" y="485" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="485" font-size="10" text-anchor="end" fill="#e8590c">PK</text>
+<rect x="682" y="492" width="246" height="22" fill="#f8f9fa"/>
+<text x="690" y="507" font-size="12" fill="#1971c2">enrollment_id</text>
+<text x="810" y="507" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="507" font-size="10" text-anchor="end" fill="#e8590c">FK,UQ*</text>
+<text x="690" y="529" font-size="12" fill="#1971c2">lesson_id</text>
+<text x="810" y="529" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="529" font-size="10" text-anchor="end" fill="#e8590c">FK,UQ*</text>
+<rect x="682" y="536" width="246" height="22" fill="#f8f9fa"/>
+<text x="690" y="551" font-size="12" fill="#212529">score</text>
+<text x="810" y="551" font-size="11" fill="#868e96">INTEGER</text>
+<text x="922" y="551" font-size="10" text-anchor="end" fill="#e8590c">0..100</text>
+<text x="690" y="573" font-size="12" fill="#212529">completed_at</text>
+<text x="810" y="573" font-size="11" fill="#868e96">TEXT</text>
+<text x="922" y="573" font-size="10" text-anchor="end" fill="#e8590c"></text>
+<polyline points="270,101 305,101 305,299 340,299" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="276" y="96" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="326" y="294" font-size="13" font-weight="700" fill="#c92a2a">N</text>
+<polyline points="600,101 640,101 640,123 680,123" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="606" y="96" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="666" y="118" font-size="13" font-weight="700" fill="#c92a2a">N</text>
+<polyline points="270,461 305,461 305,503 340,503" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="276" y="456" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="326" y="498" font-size="13" font-weight="700" fill="#c92a2a">N</text>
+<polyline points="470,354 470,440" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="478" y="370" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="478" y="434" font-size="13" font-weight="700" fill="#c92a2a">N</text>
+<polyline points="600,481 640,481 640,503 680,503" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="606" y="476" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="666" y="498" font-size="13" font-weight="700" fill="#c92a2a">N</text>
+<polyline points="805,244 805,440" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="813" y="260" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="813" y="434" font-size="13" font-weight="700" fill="#c92a2a">N</text>
+<polyline points="150,582 150,640" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="158" y="598" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="158" y="634" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<polyline points="270,505 318,505 318,779 340,779" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="276" y="500" font-size="13" font-weight="700" fill="#c92a2a">1</text>
+<text x="300" y="797" font-size="13" font-weight="700" fill="#c92a2a">0..1</text>
+<g font-size="12" fill="#343a40">
+<rect x="640" y="650" width="300" height="176" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+<text x="654" y="672" font-weight="700">Байланыстар</text>
+<text x="654" y="692">teachers 1 : N courses</text>
+<text x="654" y="710">courses 1 : N lessons</text>
+<text x="654" y="728">students 1 : 1 student_profiles</text>
+<text x="654" y="746">students 1 : 0..1 users (СӨЖ №2)</text>
+<text x="654" y="764">students M : N courses (enrollments)</text>
+<text x="654" y="782">enrollments / lessons 1 : N progress</text>
+<text x="654" y="802" fill="#e8590c" font-size="10">PK, FK — кілттер · UQ — бірегей · UQ* — құрама</text>
+<text x="654" y="816" fill="#e8590c" font-size="10">NN — NOT NULL · CHK — CHECK</text>
+</g>
+</svg>

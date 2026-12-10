@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · EduHub</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="logo">EduHub <span>онлайн курс платформасы</span></a>
+  <nav>
+    <a href="/">Курстар</a>
+    <a href="/api-docs">Swagger</a>
+    <a href="/docs">API кестесі</a>
+    <a href="/api/courses" target="_blank">JSON</a>
+    <a href="/api/courses?format=xml" target="_blank">XML</a>
+    <span id="auth-box"><a href="/login">Кіру</a></span>
+  </nav>
+</header>
+<script>
+  // JWT браузердің localStorage-інде сақталады; API сұраныстарына Authorization тақырыбы қосылады
+  window.authHeaders = () => {
+    const t = localStorage.getItem('token');
+    return t ? { Authorization: 'Bearer ' + t } : {};
+  };
+  document.addEventListener('DOMContentLoaded', async () => {
+    const box = document.getElementById('auth-box');
+    if (!localStorage.getItem('token')) return;
+    const res = await fetch('/auth/me', { headers: authHeaders() });
+    if (!res.ok) { localStorage.removeItem('token'); return; }
+    const me = await res.json();
+    box.innerHTML = '';
+    const who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = me.email + ' (' + me.role + ')';
+    const out = document.createElement('a');
+    out.href = '#'; out.textContent = 'Шығу';
+    out.onclick = (e) => { e.preventDefault(); localStorage.removeItem('token'); location.reload(); };
+    box.append(who, out);
+  });
+</script>
+<main class="container">

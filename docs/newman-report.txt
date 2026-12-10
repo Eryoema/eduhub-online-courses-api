@@ -1,0 +1,192 @@
+newman
+
+EduHub — СӨЖ №2 (JWT, RBAC, Integration)
+
+□ 1. Аутентификация
+└ Admin login → JWT
+  POST http://localhost:3000/auth/login [200 OK, 638B, 92ms]
+  √  Status 200
+  √  Токен бар, рөлі admin
+
+└ User login (aliya) → JWT
+  POST http://localhost:3000/auth/login [200 OK, 657B, 63ms]
+  √  Status 200
+  √  Рөлі user
+
+└ Register жаңа пайдаланушы
+  POST http://localhost:3000/auth/register [201 Created, 667B, 66ms]
+  √  Status 201
+  √  Рөлі әрқашан user, құпиясөз қайтарылмайды
+
+└ Register — қайталанатын email → 409
+  POST http://localhost:3000/auth/register [409 Conflict, 469B, 2ms]
+  √  Status 409
+
+└ Register — әлсіз құпиясөз → 400
+  POST http://localhost:3000/auth/register [400 Bad Request, 476B, 2ms]
+  √  Status 400
+
+└ Login — қате құпиясөз → 401
+  POST http://localhost:3000/auth/login [401 Unauthorized, 389B, 60ms]
+  √  Status 401
+
+└ GET /auth/me (user токені)
+  GET http://localhost:3000/auth/me [200 OK, 439B, 3ms]
+  √  Status 200
+
+└ GET /auth/me — токенсіз → 401
+  GET http://localhost:3000/auth/me [401 Unauthorized, 472B, 2ms]
+  √  Status 401
+
+└ GET /auth/me — жарамсыз токен → 401
+  GET http://localhost:3000/auth/me [401 Unauthorized, 420B, 2ms]
+  √  Status 401
+
+□ 2. Авторизация (RBAC)
+└ Курс құру — admin → 201
+  POST http://localhost:3000/api/courses [201 Created, 729B, 8ms]
+  √  Status 201
+
+└ Курс құру — user → 403
+  POST http://localhost:3000/api/courses [403 Forbidden, 430B, 2ms]
+  √  Status 403
+
+└ Курс құру — токенсіз → 401
+  POST http://localhost:3000/api/courses [401 Unauthorized, 472B, 2ms]
+  √  Status 401
+
+└ Курсты жаңарту — admin → 200
+  PUT http://localhost:3000/api/courses/6 [200 OK, 699B, 8ms]
+  √  Status 200
+  √  Баға жаңартылды
+
+└ Курсты жаңарту — user → 403
+  PUT http://localhost:3000/api/courses/6 [403 Forbidden, 430B, 2ms]
+  √  Status 403
+
+└ Студенттер тізімі — user → 403
+  GET http://localhost:3000/api/students [403 Forbidden, 430B, 2ms]
+  √  Status 403
+
+└ Студенттер тізімі — admin → 200
+  GET http://localhost:3000/api/students [200 OK, 1.07kB, 3ms]
+  √  Status 200
+
+└ Өз студент жазбасы — user → 200
+  GET http://localhost:3000/api/students/1 [200 OK, 774B, 3ms]
+  √  Status 200
+
+└ Басқа студент — user → 403
+  GET http://localhost:3000/api/students/2 [403 Forbidden, 440B, 3ms]
+  √  Status 403
+
+└ Курсқа өзін тіркеу — user → 201
+  POST http://localhost:3000/api/enrollments [201 Created, 519B, 7ms]
+  √  Status 201
+
+└ Басқа студентті тіркеу — user → 403
+  POST http://localhost:3000/api/enrollments [403 Forbidden, 422B, 2ms]
+  √  Status 403
+
+└ Менің тіркелулерім — user
+  GET http://localhost:3000/api/enrollments [200 OK, 670B, 2ms]
+  √  Status 200
+  √  Тек өз жазбалары
+
+└ Тіркелу статусын өзгерту — user → 403
+  PATCH http://localhost:3000/api/enrollments/5 [403 Forbidden, 430B, 2ms]
+  √  Status 403
+
+└ Пайдаланушылар — user → 403
+  GET http://localhost:3000/api/users [403 Forbidden, 430B, 2ms]
+  √  Status 403
+
+└ Пайдаланушылар — admin → 200
+  GET http://localhost:3000/api/users [200 OK, 845B, 2ms]
+  √  Status 200
+
+└ Рөл тағайындау — admin → 200
+  PATCH http://localhost:3000/api/users/5/role [200 OK, 445B, 7ms]
+  √  Status 200
+  √  Рөлі admin болды
+
+└ Рөл тағайындау — user → 403
+  PATCH http://localhost:3000/api/users/5/role [403 Forbidden, 430B, 2ms]
+  √  Status 403
+
+└ Жаңа пайдаланушыны өшіру — admin → 200
+  DELETE http://localhost:3000/api/users/5 [200 OK, 370B, 7ms]
+  √  Status 200
+
+□ 3. Сыртқы API интеграциясы
+└ Валюта бағамдары (KZT → USD, EUR, RUB)
+  GET http://localhost:3000/api/integrations/rates?base=KZT&symbols=USD,EUR,RUB [200 OK, 468B, 2ms]
+  √  Status 200
+  √  USD бағамы сан
+
+└ Курс бағасы шетел валютасында
+  GET http://localhost:3000/api/courses/1/price?currencies=USD,EUR [200 OK, 536B, 2ms]
+  √  Status 200
+  √  prices.USD есептелген
+
+└ Курс бағасы — XML
+  GET http://localhost:3000/api/courses/1/price?format=xml [200 OK, 756B, 2ms]
+  √  Status 200
+  √  XML
+
+└ Қате валюта коды → 400
+  GET http://localhost:3000/api/integrations/rates?symbols=DOLLAR [400 Bad Request, 481B, 2ms]
+  √  Status 400
+
+□ 4. Қате жағдайлар
+└ Жоқ курс → 404
+  GET http://localhost:3000/api/courses/99999 [404 Not Found, 378B, 2ms]
+  √  Status 404
+
+└ Жоқ маршрут → 404
+  GET http://localhost:3000/api/unknown [404 Not Found, 393B, 2ms]
+  √  Status 404
+
+└ Валидация қатесі → 400
+  POST http://localhost:3000/api/courses [400 Bad Request, 777B, 2ms]
+  √  Status 400
+
+└ Қате id → 400
+  GET http://localhost:3000/api/courses/abc [400 Bad Request, 458B, 2ms]
+  √  Status 400
+
+└ Тіркелуді өшіру — иесі (user) → 200
+  DELETE http://localhost:3000/api/enrollments/5 [200 OK, 362B, 7ms]
+  √  Status 200
+
+└ Курсты өшіру — admin → 200
+  DELETE http://localhost:3000/api/courses/6 [200 OK, 396B, 7ms]
+  √  Status 200
+
+└ Өшірілген курс → 404
+  GET http://localhost:3000/api/courses/6 [404 Not Found, 374B, 2ms]
+  √  Status 404
+
+└ Health check
+  GET http://localhost:3000/health [200 OK, 327B, 2ms]
+  √  Status 200
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               39 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               39 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               48 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 3.7s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 8.37kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 2ms, max: 92ms, s.d.: 20ms] │
+└───────────────────────────────────────────────────────────────┘
